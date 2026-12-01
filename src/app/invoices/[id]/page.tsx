@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { InvoiceDocument } from "@/components/InvoiceDocument";
+import { InvoiceViewer } from "@/components/InvoiceViewer";
 import type { Invoice } from "@/lib/types";
 import { PrintButton } from "./PrintButton";
 import { DeleteButton } from "./DeleteButton";
@@ -49,9 +49,7 @@ export default async function InvoiceViewPage({
       <p className="mx-auto mb-2 max-w-[210mm] px-4 text-center text-xs text-slate-500 sm:hidden print:hidden">
         Scroll sideways to view the full invoice — it prints correctly on A4.
       </p>
-      <div className="overflow-x-auto px-4 print:overflow-visible print:px-0 sm:px-0">
-        <InvoiceDocument invoice={invoice} />
-      </div>
+      <InvoiceViewer invoice={invoice} />
     </main>
   );
 }
